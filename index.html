@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Maison Café - 자연과 호흡하는 일상의 쉼표</title>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                primary: '#506352', // Sage Green
+                'primary-light': '#6c826e',
+                'primary-container': '#8da18d',
+                'on-primary-container': '#263828',
+                surface: '#fbf9f8', // Soft Sand Base
+                'surface-bright': '#faf8f7',
+                'surface-container': '#efeded',
+                'surface-container-low': '#f5f3f3',
+                'surface-container-lowest': '#ffffff',
+                'on-surface': '#1b1c1c', // Soft Charcoal text
+                'on-surface-variant': '#434842',
+                secondary: '#615e57',
+                'secondary-container': '#e7e2d8',
+                'outline-variant': '#c3c8c0',
+                outline: '#737872',
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                serif: ['Playfair Display', 'serif'],
+              },
+              boxShadow: {
+                'ambient': '0 10px 30px -10px rgba(80, 99, 82, 0.08)',
+                'ambient-hover': '0 20px 40px -15px rgba(80, 99, 82, 0.15)',
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Ambient glow styles targeting the Brand Design Specifications */
+        .ambient-glow {
+            box-shadow: 0 10px 30px -10px rgba(80, 99, 82, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ambient-glow:hover {
+            box-shadow: 0 20px 40px -12px rgba(80, 99, 88, 0.14), 0 0 0 1px rgba(80, 99, 82, 0.1);
+            transform: translateY(-4px);
+        }
+        /* Custom scrollbar to match the calm aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fbf9f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cac6bd;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8da18d;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
+
+    <!-- Push alert / Toast Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-surface/80 backdrop-blur-md w-full sticky top-0 z-40 border-b border-outline-variant/20 transition-all duration-300">
+        <div class="flex justify-between items-center w-full px-6 md:px-16 py-4 max-w-7xl mx-auto">
+            <a class="font-serif text-2xl md:text-3xl text-primary font-semibold tracking-tight hover:opacity-90 transition-opacity" href="#">
+                Maison Café
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-10 items-center">
+                <a class="text-primary border-b-2 border-primary pb-1 font-medium text-sm transition-all duration-300" href="#menu" id="nav-menu">Our Menu</a>
+                <a class="text-on-surface-variant hover:text-primary font-medium text-sm transition-colors duration-300" href="#story" id="nav-story">Story</a>
+                <a class="text-on-surface-variant hover:text-primary font-medium text-sm transition-colors duration-300" href="#events" id="nav-events">Events</a>
+                <a class="text-on-surface-variant hover:text-primary font-medium text-sm transition-colors duration-300" href="#find-us" id="nav-find-us">Find Us</a>
+            </div>
+
+            <!-- Header Reservation Button -->
+            <button onclick="openReservationModal()" class="bg-primary text-white font-medium text-sm px-7 py-3 rounded-full hover:bg-primary-light transition-all duration-300 shadow-sm hover:shadow-md hidden md:block">
+                Reserve a Table
+            </button>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-primary p-2 focus:outline-none" aria-label="메뉴 열기">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm">
+            <div class="w-4/5 max-w-sm bg-surface h-full p-8 shadow-2xl flex flex-col justify-between transition-transform transform duration-300">
+                <div>
+                    <div class="flex justify-between items-center mb-8">
+                        <span class="font-serif text-2xl text-primary font-semibold">Maison Café</span>
+                        <button onclick="toggleMobileMenu()" class="text-on-surface-variant p-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-col space-y-6">
+                        <a onclick="toggleMobileMenu()" class="text-lg font-serif text-primary border-l-4 border-primary pl-3 font-medium" href="#menu">Our Menu</a>
+                        <a onclick="toggleMobileMenu()" class="text-lg font-serif text-on-surface-variant hover:text-primary pl-3 font-medium transition-colors" href="#story">Story</a>
+                        <a onclick="toggleMobileMenu()" class="text-lg font-serif text-on-surface-variant hover:text-primary pl-3 font-medium transition-colors" href="#events">Events</a>
+                        <a onclick="toggleMobileMenu()" class="text-lg font-serif text-on-surface-variant hover:text-primary pl-3 font-medium transition-colors" href="#find-us">Find Us</a>
+                    </div>
+                </div>
+                <div class="mt-auto">
+                    <button onclick="toggleMobileMenu(); openReservationModal();" class="w-full bg-primary text-white font-medium text-center py-4 rounded-full hover:bg-primary-light transition-all shadow-md">
+                        Reserve a Table
+                    </button>
+                    <p class="text-xs text-on-surface-variant text-center mt-4">© 2024 Maison Café</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative w-full h-[85vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img alt="A bright, sunlit, beautifully decorated airy cafe with gorgeous palm foliage plants ceiling decorations" class="w-full h-full object-cover select-none scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3vNFrGbjXuCjcWezOwjSNhqJ9u5lRdDrPPObRuW4J61bJus_c1-uoJPtNNp-RI2AUNwbDU7NZbFTZpfFZPnu8af3pE1xjMyp3E-x8iguQG-5Qkm2dHN9cp0l4Rej6ZgwVbrQXA07Qj_p_IrQFfvz9C-uWOm5GUqLODyOpSymV8Pbg6a_ep4P4KrslKEbkjFE0mkLxIWNF5mQ-ZfKhcdOusciEYA14olPxFHV7QNmfJpsDoDatqhnfNtoDt18YsE5Z9MMixJMBePA"/>
+                <div class="absolute inset-0 bg-on-surface/15"></div>
+            </div>
+            <!-- Glassmorphic Hero Card -->
+            <div class="relative z-10 text-center px-6 md:px-16 max-w-4xl mx-auto">
+                <div class="bg-surface-container-lowest/85 backdrop-blur-xl px-8 py-10 md:px-16 md:py-14 rounded-3xl shadow-ambient border border-white/20 select-text max-w-3xl mx-auto transition-transform duration-700 hover:scale-[1.01]">
+                    <h1 class="font-serif text-3xl md:text-5xl text-primary font-bold tracking-tight mb-6 leading-[1.2]">
+                        자연과 호흡하는 일상의 쉼표,<br class="hidden md:inline"/> Maison Café
+                    </h1>
+                    <p class="font-sans text-base md:text-lg text-on-surface-variant mb-8 max-w-xl mx-auto leading-relaxed">
+                        도시의 번잡함을 벗어나 식물의 푸르름과 신선함이 머무는 공간. 정성껏 수확한 재료로 준비한 브런치를 즐겨보세요.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#menu" class="bg-primary text-white font-medium text-sm px-8 py-4 rounded-full hover:bg-primary-light transition-all shadow-md hover:shadow-lg text-center">
+                            Explore Our Menu
+                        </a>
+                        <button onclick="openReservationModal()" class="bg-white text-primary border border-primary/20 font-medium text-sm px-8 py-4 rounded-full hover:bg-surface-container-low transition-all text-center">
+                            Book a Table
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fresh & Organic Section (Bento Menu) -->
+        <section id="menu" class="py-20 md:py-32 px-6 md:px-16 max-w-7xl mx-auto scroll-mt-10">
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-3 block">Organic Comfort</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-primary font-semibold mb-4">Fresh & Organic Menu</h2>
+                <p class="font-sans text-sm md:text-base text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                    로컬 팜에서 당일 수확한 신선한 유기농 채소와 영양이 풍부한 내추럴 소스로 만들어 맑고 산뜻한 일상을 선사합니다.
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Selection -->
+            <div class="flex justify-center flex-wrap gap-2 mb-12" id="menu-filters">
+                <button onclick="filterMenu('all')" id="filter-all" class="px-6 py-2 rounded-full font-medium text-sm transition-all bg-primary text-white border border-primary/10">
+                    전체보기 (All)
+                </button>
+                <button onclick="filterMenu('brunch')" id="filter-brunch" class="px-5 py-2 rounded-full font-medium text-sm transition-all bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container-low border border-outline-variant/40">
+                    브런치 (Brunch)
+                </button>
+                <button onclick="filterMenu('drinks')" id="filter-drinks" class="px-5 py-2 rounded-full font-medium text-sm transition-all bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container-low border border-outline-variant/40">
+                    음료 & 드링크 (Drinks)
+                </button>
+                <button onclick="filterMenu('dessert')" id="filter-dessert" class="px-5 py-2 rounded-full font-medium text-sm transition-all bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container-low border border-outline-variant/40">
+                    디저트 (Dessert)
+                </button>
+            </div>
+
+            <!-- Bento Card Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-6" id="menu-grid">
+                
+                <!-- Item 1: Large Card (Brunch) -->
+                <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow group flex flex-col justify-between" data-category="brunch">
+                    <div class="h-64 md:h-[340px] w-full relative overflow-hidden bg-surface-container-low">
+                        <img alt="Harvest Greens and Quinoa Bowl beautifully styled" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA89iGuKD9OzXoOGo_UdXZKmnNeKep4N5tOEsTxKtZENMiuA1Z3Z2PJsSJvQMDLdLyd8l58ADYmO6at_ZRoHs-4vGUgRdF3x1z-ilV4YHFwKlXAMJ2c0IkIuFoiOzZmtPu9aabub-lQlhiYbJdu3EvrwGir19_6hyHb9_snbEkzzGh4xiMSSFbYr5A1WYiI0WxhHXS8EWB0ND5Qav2kQZGTxg7U28PLKsiF8QuSdEYjt0e_wcNGZDOqPLTdGFwwdxv53MsHL9DoJcc"/>
+                        <span class="absolute top-4 left-4 bg-primary text-white font-medium text-xs px-3 py-1.5 rounded-full shadow-sm">Chef's Choice</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-xl md:text-2xl text-primary font-medium">Signature Harvest Bowl</h3>
+                            <span class="font-semibold text-lg text-secondary">$18</span>
+                        </div>
+                        <p class="text-sm md:text-base text-on-surface-variant mb-6 leading-relaxed">
+                            퀴노아, 계절에 어울리는 푸른 제철 잎채소, 구운 뿌리 채소들을 얹고 상큼하고 고소한 수제 레몬 타히니 드레싱을 곁들였습니다. 균형 잡힌 가벼운 한 끼 식사로 든든함을 선물합니다.
+                        </p>
+                        <div class="flex gap-2">
+                            <span class="bg-surface px-4 py-2 rounded-full text-xs font-semibold text-primary">Vegan</span>
+                            <span class="bg-surface px-4 py-2 rounded-full text-xs font-semibold text-primary">Organic</span>
+                            <span class="bg-surface px-4 py-2 rounded-full text-xs font-semibold text-primary">Gluten Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Small Card (Brunch) -->
+                <div class="md:col-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow group flex flex-col justify-between" data-category="brunch">
+                    <div class="h-48 md:h-[220px] w-full relative overflow-hidden bg-surface-container-low">
+                        <img alt="Artisanal Avocado Sourdough toast with microgreens" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq1NhleAXNj97V7sXu_qVd-UzP0ExcqoIxfXtYu6hEMWcs4JZBKYhD031Wgq_TAUmFTcCg4fISHpFz4LyW05ARMp4_VVBxXgtR5SpV08b8bDObaib_wxCA9DNCmVojG03uqWGQVH6E8ujZ2EGn5kmZ15z1QYFQ1c1fNPrYV7KMXlgKpGSF9BF3V_p1Rdj2vssvhz7tMNfTkeAH9DNwFVfr0-KloqZ1abTQ9RgmajYRLwhvJrm3FMkyXEgsLGw9UxLVNZ4tEGt_7hU"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-lg text-primary font-medium">Artisan Avocado Toast</h3>
+                            <span class="font-semibold text-base text-secondary">$14</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
+                            매일 아침 구워내는 천연 발효 사워도우 빵 위에 으깬 신선한 아보카도와 올리브유, 영양이 넘쳐나는 고급 마이크로그린을 소복하게 올렸습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Small Card (Drinks) -->
+                <div class="md:col-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow group flex flex-col justify-between" data-category="drinks">
+                    <div class="h-418 md:h-[220px] w-full relative overflow-hidden bg-surface-container-low">
+                        <img alt="Rich ceramic bowl of Ceremonial Matcha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN6UAzhwb6y3vP7im0jwlw6h3HXCXJV9z8Vqx5tuaQnlIHrwHU74_d3yd7afrjnTrC1JKDqgLN9qJAPg1UnZSagbEks4IVZ2rU121sidaaln7HHsBjYg4JeE0mJVIPLUcQ4NUi9Rs5V8VXFsrE4Cu8m_9x-MB-JwqpFG19sCWrTHKvcIzVlDqGh5kIQPe9_JSkaK4MpWTpFTg0pzAE4LiPeHXPFf4vZwlm-3Q092GOSPbpbSv6ULPll-POm-6ZDTUUlfOCu7peEY0"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-lg text-primary font-medium">Ceremonial Matcha</h3>
+                            <span class="font-semibold text-base text-secondary">$6</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
+                            일본 Uji 지역 최상급 인증을 취득한 말차 가루를 정통 격불 방식으로 저어 풍성하고 무라 없는 맛에 건강한 유기농 오트밀크를 조화롭게 믹스했습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Wide Promotional Card (Drinks / New Arrival) -->
+                <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow flex flex-col md:flex-row group" data-category="drinks">
+                    <div class="md:w-1/2 p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-primary/10 text-primary px-3 py-1.5 rounded-full text-xs font-semibold mb-4">New Arrival</span>
+                            <h3 class="font-serif text-xl md:text-2xl text-primary font-medium mb-3">Botanical Elixirs</h3>
+                            <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                                유기농 비트, 당근, 케일, 갓 짜낸 시트러스 열매와 식물 추출 허브를 저온으로 착즙하여 완성했습니다. 인공 첨가물과 설탕이 일절 가미되지 않아 몸 속 정화와 맑은 에너지를 전달합니다.
+                            </p>
+                        </div>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="font-semibold text-lg text-secondary">$8</span>
+                            <span class="text-xs uppercase font-semibold text-primary inline-flex items-center gap-1">
+                                Healthy Sips 
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 h-64 md:h-auto relative overflow-hidden bg-surface-container-low min-h-[220px]">
+                        <img alt="Colorful organic cold pressed juices lined up on a bar counter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDQg1xyAsblLBhxb5ywgqyOuq0WoygZeCko-xoYxt6ngg3hWh9kKsPb2-7q4uunEVB32cbjr_eLY_r5pCC4oQvS2fBighvLHMdlIrbbDnIi69cbQ9vRDNMQhu9L4EWGkmrzl7B4bzFNJB0kiGvEJOrzScysl0Dqr5wUk76XnVwkV14VEezFA1GBQU_xf--kvzG9W7bHx1VKhZ-yNQ8ytHTyTrUaAXDVMs8veIapysp1rA9mSbHG8_JGWLT5zmwv2_0-mFCbFtihP4"/>
+                    </div>
+                </div>
+
+                <!-- Item 5: Small Card (Dessert) -->
+                <div class="md:col-span-3 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow group flex flex-col justify-between" data-category="dessert">
+                    <div class="h-48 md:h-[220px] w-full relative overflow-hidden bg-surface-container-low">
+                        <img alt="Flaky buttery croissant with locally sourced wild honey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"/>
+                        <span class="absolute top-4 left-4 bg-primary-container text-white text-xs font-semibold px-3 py-1 rounded-full">Organic Bakery</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-lg text-primary font-medium">Organic Honey Croissant</h3>
+                            <span class="font-semibold text-base text-secondary">$7</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
+                            프랑스산 최고급 AOP 유기농 버터를 사용해 결이 하나하나 바삭하게 살아있는 페이스트리에, 소백산 가을 야생 벌꿀을 아낌없이 드리즐하여 우아하고 자연스러운 단맛을 채웠습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Small Card (Dessert) -->
+                <div class="md:col-span-3 bg-surface-container-lowest rounded-2xl overflow-hidden ambient-glow group flex flex-col justify-between" data-category="dessert">
+                    <div class="h-48 md:h-[220px] w-full relative overflow-hidden bg-surface-container-low">
+                        <img alt="Creamy organic berry panna cotta in a lovely pot dessert" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80"/>
+                        <span class="absolute top-4 left-4 bg-primary-container text-white text-xs font-semibold px-3 py-1 rounded-full">Pure Sweet</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-lg text-primary font-medium">Lavender Berry Panna Cotta</h3>
+                            <span class="font-semibold text-base text-secondary">$9</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed">
+                            목장에서 자란 유기농 풀을 먹인 소의 동물성 크림에 생 라벤더 꽃잎 팅크와 라즈베리 야생 믹스를 블렌딩한 상큼 부드러운 이탈리안 전통 판나코타 푸딩입니다.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Our Story Section & Interactive Expander Panel -->
+        <section id="story" class="bg-secondary-container/30 py-20 md:py-32 scroll-mt-10">
+            <div class="px-6 md:px-16 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Text Segment -->
+                    <div class="space-y-6">
+                        <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary">Behind the Brand</span>
+                        <h2 class="font-serif text-3xl md:text-4xl text-primary font-semibold leading-tight">자연의 신선함과 도시의 일상이 소통하는 법 이야기</h2>
+                        <p class="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                            메종 카페는 조용한 도심 속 정원에서 시작되었습니다. 우리는 지구를 해치지 않으며 몸에 자연스러운 에너지를 공급하는 최고의 방법은 오직 화합과 유기 농업이라고 굳게 믿고 있습니다. 
+                        </p>
+                        <p class="text-sm md:text-base text-on-surface-variant leading-relaxed">
+                            작은 로컬 농가에서 정성 들여 수확한 농작물을 정직한 값으로 가져오며, 일상의 불필요한 탄소 배출량을 단 1g이라도 부단히 줄이고, 자연 속 동식물이 모두 행복하게 공존하는 주방 구조를 모색해왔습니다.
+                        </p>
+                        
+                        <!-- Interactive Button to Open Story overlay -->
+                        <div class="pt-2">
+                            <button onclick="openStoryOverlay()" class="group inline-flex items-center gap-2 font-semibold text-sm text-primary hover:text-primary-light transition-colors">
+                                <span>자세한 메종 철학 및 스토리 읽기</span>
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Double Photo Collage Panel -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="pt-8">
+                            <img alt="A green aesthetic greenhouse interior filled with ferns and cafe seating" class="rounded-2xl shadow-ambient w-full object-cover h-64 md:h-80 select-none" src="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=600&q=80"/>
+                        </div>
+                        <div>
+                            <img alt="Hands preparing fresh sourdough bakes organically" class="rounded-2xl shadow-ambient w-full object-cover h-64 md:h-80 select-none pb-4" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section with dynamic sign-up simulators -->
+        <section id="events" class="py-20 md:py-32 px-6 md:px-16 max-w-7xl mx-auto scroll-mt-10">
+            <div class="text-center mb-16">
+                <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-3 block">Life at Maison</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-primary font-semibold mb-4">Upcoming Cafe Events</h2>
+                <p class="font-sans text-sm md:text-base text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                    단순한 식사를 넘어 사람과 자연, 예술이 감각적으로 교감하는 풍요로운 문화 프로그램들을 다달이 마련하고 초대합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Event 1 Card -->
+                <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/30 flex flex-col justify-between ambient-glow">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">Culture</span>
+                            <span class="text-xs font-medium text-secondary">Acoustic Concert</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-primary font-semibold mb-2">초록 잎새 소리, 어쿠스틱 소닉 재즈 나잇</h3>
+                        <p class="text-xs text-primary font-semibold mb-4">일시: 다음 주 금요일 저녁 7:30</p>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6">
+                            푸른 대형 식물들의 화음 아래서 영혼을 울리는 인디 어쿠스틱 뮤지션들의 잔잔하고 다정한 라이브 공연과 내추럴 와인의 완벽한 소아레가 열립니다.
+                        </p>
+                    </div>
+                    <button onclick="registerEventPrompt('어쿠스틱 소닉 재즈 나잇')" class="w-full bg-surface-container hover:bg-primary hover:text-white text-primary text-xs font-semibold py-3 px-4 rounded-full transition-all text-center">
+                        무료 초청 혜택 신청하기
+                    </button>
+                </div>
+
+                <!-- Event 2 Card -->
+                <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/30 flex flex-col justify-between ambient-glow">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">Workshop</span>
+                            <span class="text-xs font-medium text-secondary">Masterclass Class</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-primary font-semibold mb-2">교토 정통 무말차 격불 원데이 마스터클래스</h3>
+                        <p class="text-xs text-primary font-semibold mb-4">일시: 다음 주 토요일 오후 2:00</p>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6">
+                            일본 다도 명가의 철학을 함께 배우며 직수입 세레모니얼 말차 가루를 풍성하게 격불해 보는 가슴이 맑아질 90분간의 정갈한 워크숍 수업입니다.
+                        </p>
+                    </div>
+                    <button onclick="registerEventPrompt('정통 무말차 마스터클래스')" class="w-full bg-surface-container hover:bg-primary hover:text-white text-primary text-xs font-semibold py-3 px-4 rounded-full transition-all text-center">
+                        무료 초청 혜택 신청하기
+                    </button>
+                </div>
+
+                <!-- Event 3 Card -->
+                <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/30 flex flex-col justify-between ambient-glow">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">Dining</span>
+                            <span class="text-xs font-medium text-secondary">Seasonal Feast</span>
+                        </div>
+                        <h3 class="font-serif text-xl text-primary font-semibold mb-2">소박한 난로 터, 제철 유기농 디너 소셜 테이블</h3>
+                        <p class="text-xs text-primary font-semibold mb-4">일시: 다음 주 일요일 저녁 6:30</p>
+                        <p class="text-xs md:text-sm text-on-surface-variant leading-relaxed mb-6">
+                            메종의 유기농 셰프가 당일 엄선한 제철 채소 요리들과 건강한 글루텐프리 페어링 코스를 나누며 일요일을 따스한 정으로 밀도있게 마감합니다.
+                        </p>
+                    </div>
+                    <button onclick="registerEventPrompt('제철 유기농 디너 소셜 테이블')" class="w-full bg-surface-container hover:bg-primary hover:text-white text-primary text-xs font-semibold py-3 px-4 rounded-full transition-all text-center">
+                        무료 초청 혜택 신청하기
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Find Us (Routing & Hours Panel) with Interactive Path planner -->
+        <section id="find-us" class="bg-white py-20 md:py-32 scroll-mt-10 border-t border-outline-variant/20">
+            <div class="px-6 md:px-16 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                    
+                    <!-- Directions Column -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-3 block">Come Visit Us</span>
+                            <h2 class="font-serif text-3xl text-primary font-semibold mb-4">오시는 길 & 매장 운영 안내</h2>
+                            <p class="text-sm md:text-base text-on-surface-variant leading-relaxed mb-6">
+                                메종 카페는 서울 한가운데 위치하며 빽빽한 빌딩 숲에서 고유의 비밀 정원 같은 자연 친화적 입구를 통해 가볍게 걸어서 도달할 수 있습니다.
+                            </p>
+                            
+                            <!-- Business Hours -->
+                            <div class="space-y-3 bg-surface p-6 rounded-2xl border border-outline-variant/20">
+                                <h4 class="font-serif font-semibold text-primary mb-2">운영 시간 (Hours)</h4>
+                                <div class="flex justify-between items-center text-xs md:text-sm border-b border-outline-variant/10 pb-2">
+                                    <span class="text-on-surface-variant">월요일 - 금요일 (Weekday)</span>
+                                    <span class="font-semibold text-primary">09:00 - 21:00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs md:text-sm">
+                                    <span class="text-on-surface-variant">토요일 - 일요일 (Weekend)</span>
+                                    <span class="font-semibold text-primary">10:00 - 22:00</span>
+                                </div>
+                                <p class="text-xs text-secondary mt-2 font-medium">※ 주방 브런치 주문 마감시간은 폐점 1시간 전까지입니다.</p>
+                            </div>
+                        </div>
+
+                        <!-- Address copy interactive block -->
+                        <div class="bg-surface p-6 rounded-2xl border border-outline-variant/20">
+                            <h4 class="font-serif text-sm font-semibold text-primary mb-2">매장 위치 (Location)</h4>
+                            <p class="text-xs md:text-sm text-on-surface-variant mb-4">
+                                서울특별시 마포구 하늘뜨락길 88 (홍대입구역 6번 출구 도보 3분)
+                            </p>
+                            <button onclick="copyAddress()" class="w-full bg-white hover:bg-surface-container font-medium text-xs text-primary py-3 rounded-full border border-primary/20 transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                </svg>
+                                <span>주소 텍스트 깔끔하게 복사하기</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Interactive Map Router Column -->
+                    <div class="lg:col-span-7 bg-surface rounded-3xl p-8 border border-outline-variant/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-serif font-semibold text-primary text-lg">Interactive Route Guide</h3>
+                                <span class="bg-[#e2edd4] text-[#345c22] text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full">No Api Required</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant mb-6">
+                                출발 지점을 직접 고르면, 메종 최고의 유기농 가든 입구까지 최단 도보 & 대중교통 이용 가이드를 생성해 드립니다!
+                            </p>
+                            
+                            <!-- Input Router controls -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-semibold text-on-surface-variant mb-2">내 현재 출발지역 선택</label>
+                                    <select id="start-station" class="w-full bg-white select-none text-xs md:text-sm text-on-surface border border-outline-variant/50 rounded-xl px-4 py-3 focus:outline-none focus:border-primary">
+                                        <option value="hongdae">홍대입구역 (Hongdae Stn. Line 2)</option>
+                                        <option value="seoul">서울역 (Seoul Station - KTX)</option>
+                                        <option value="gangnam">강남역 (Gangnam Stn. Line 2)</option>
+                                        <option value="gimpo">김포공항 (Gimpo Airport)</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-end">
+                                    <button onclick="calculateRoute()" class="w-full bg-primary text-white font-medium text-xs py-3.5 rounded-xl hover:bg-primary-light transition-all text-center">
+                                        경로 상세 길찾기
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Route result output card -->
+                            <div id="route-output" class="bg-white border border-outline-variant/20 rounded-2xl p-6 min-h-[160px] flex flex-col justify-center items-center text-center">
+                                <div class="space-y-2">
+                                    <svg class="w-10 h-10 text-primary/30 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                    </svg>
+                                    <p class="text-sm font-medium text-primary">경로를 산정할 준비가 되었습니다.</p>
+                                    <p class="text-xs text-on-surface-variant max-w-sm">출발 지역을 선택한 뒤 [경로 상세 길찾기] 버튼 단추를 누르면 정밀한 걷기 노선 지도가 팝업됩니다.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real-Looking Map Mock Graphic -->
+                        <div class="mt-6 border border-outline-variant/30 rounded-2xl overflow-hidden h-40 relative select-none">
+                            <div class="absolute inset-0 bg-[#e7edd3] flex items-center justify-center">
+                                <!-- Abstract lines representing streets -->
+                                <svg class="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="0" y1="40" x2="400" y2="40" stroke="#719159" stroke-width="8"/>
+                                    <line x1="100" y1="0" x2="100" y2="200" stroke="#719159" stroke-width="6"/>
+                                    <line x1="280" y1="0" x2="280" y2="200" stroke="#719159" stroke-width="4"/>
+                                    <line x1="0" y1="120" x2="400" y2="120" stroke="#719159" stroke-width="3"/>
+                                </svg>
+                                <div class="relative bg-white shadow-md p-3 rounded-xl flex items-center gap-2 border border-primary/10">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-primary inline-block animate-ping absolute -top-1 -right-1"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-primary inline-block absolute -top-1 -right-1"></span>
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                    <font class="text-xs font-serif font-semibold text-primary">Maison Café</font>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Space -->
+    <footer class="bg-surface-container w-full rounded-t-3xl mt-16 border-t border-outline-variant/30">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-16 py-16 gap-6 max-w-7xl mx-auto">
+            <div class="text-center md:text-left mb-6 md:mb-0">
+                <a class="font-serif text-2xl text-primary font-bold mb-2 block" href="#">Maison Café</a>
+                <p class="text-xs md:text-sm text-secondary">© 2024 Maison Café. Crafted with nature in mind for sustainable lifestyles.</p>
+            </div>
+            
+            <!-- Quick footer utility links that trigger explanatory overlays -->
+            <div class="flex flex-wrap justify-center gap-6">
+                <button onclick="openPrivacyModal()" class="text-xs md:text-sm text-secondary hover:underline hover:text-primary-light transition-all">Privacy Policy</button>
+                <button onclick="openContactModal()" class="text-xs md:text-sm text-secondary hover:underline hover:text-primary-light transition-all">Contact Us</button>
+                <button onclick="openCareersModal()" class="text-xs md:text-sm text-secondary hover:underline hover:text-primary-light transition-all">Careers</button>
+                <button onclick="openPressModal()" class="text-xs md:text-sm text-secondary hover:underline hover:text-primary-light transition-all">Press Kit</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Layer: Reservation Modal Overlay -->
+    <div id="reservation-modal" class="hidden fixed inset-0 z-50 bg-[#1b1c1c]/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl relative border border-outline-variant/30 max-h-[90vh] overflow-y-auto">
+            
+            <!-- Header buttons -->
+            <button onclick="closeReservationModal()" class="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors p-1" aria-label="닫기">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Initial Booking Form Views -->
+            <div id="booking-form-view">
+                <div class="mb-6">
+                    <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-1 block">Live Reservation</span>
+                    <h3 class="font-serif text-2xl text-primary font-semibold">Table Reservation</h3>
+                    <p class="text-xs text-on-surface-variant">정원 풍경이 보이는 최적의 창가 테이블을 선점해 보관해 드립니다.</p>
+                </div>
+
+                <form id="real-reservation-form" onsubmit="handleReservationSubmit(event)" class="space-y-5">
+                    
+                    <!-- Calendar choosing mock -->
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant mb-2">희망 방문 날짜 (Visit Date)</label>
+                        <div class="grid grid-cols-4 gap-2" id="date-buttons">
+                            <!-- JS generates next 4 dates dynamically -->
+                        </div>
+                        <input type="hidden" id="selected-date" name="date" required/>
+                    </div>
+
+                    <!-- Guest slider update mock -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-semibold text-on-surface-variant">방문 인원 (Party Size)</label>
+                            <span class="text-xs font-semibold text-primary" id="guest-count-badge">2 명 (2 People)</span>
+                        </div>
+                        <input type="range" min="1" max="10" value="2" id="guest-slider" oninput="updateGuestSliderVal(this.value)" class="w-full accent-primary bg-surface-container py-2 rounded-lg cursor-pointer focus:outline-none"/>
+                    </div>
+
+                    <!-- Time Slot selections -->
+                    <div>
+                        <label class="block text-xs font-semibold text-on-surface-variant mb-2 font-sans">원하시는 방문 시간 (Preferred Time)</label>
+                        <div class="grid grid-cols-3 gap-2" id="time-choice">
+                            <button type="button" onclick="selectTimeSlot('11:30 AM (Brunch)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">11:30 AM</button>
+                            <button type="button" onclick="selectTimeSlot('1:30 PM (Lunch)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">1:30 PM</button>
+                            <button type="button" onclick="selectTimeSlot('3:00 PM (Afternoon)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">3:00 PM</button>
+                            <button type="button" onclick="selectTimeSlot('5:30 PM (Sunset)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">5:30 PM</button>
+                            <button type="button" onclick="selectTimeSlot('7:00 PM (Dinner)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">7:00 PM</button>
+                            <button type="button" onclick="selectTimeSlot('8:00 PM (Evening)')" class="time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all">8:00 PM</button>
+                        </div>
+                        <input type="hidden" id="selected-time" name="time" required/>
+                    </div>
+
+                    <!-- Client inputs -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-on-surface-variant mb-1">성함 (Korean Name)</label>
+                            <input type="text" id="reserve-name" required placeholder="홍길동" class="w-full bg-white border border-outline-variant/50 rounded-xl px-4 py-2 text-xs md:text-sm focus:outline-none focus:border-primary"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-on-surface-variant mb-1">전화번호 (Mobile)</label>
+                            <input type="tel" id="reserve-phone" required placeholder="010-1234-5678" class="w-full bg-white border border-outline-variant/50 rounded-xl px-4 py-2 text-xs md:text-sm focus:outline-none focus:border-primary"/>
+                        </div>
+                    </div>
+
+                    <!-- Dietary preferences -->
+                    <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/10 text-xs text-on-surface-variant">
+                        <span class="block font-semibold text-primary mb-2">추가 특이 사항 (Special Requests)</span>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" id="check-vegan" class="rounded accent-primary text-primary focus:ring-0"/>
+                                <span>비건 메뉴 선호</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" id="check-allergy" class="rounded accent-primary text-primary focus:ring-0"/>
+                                <span>견과류 알레르기 있음</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit booking btn -->
+                    <button type="submit" class="w-full bg-primary text-white font-medium text-sm py-4 rounded-full hover:bg-primary-light transition-all shadow-md">
+                        실시간 예약 확정하기
+                    </button>
+                </form>
+            </div>
+
+            <!-- Animated Dynamic Success Ticket View -->
+            <div id="booking-ticket-view" class="hidden text-center py-6">
+                <div class="w-16 h-16 bg-[#e2edd4] rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                    <svg class="w-8 h-8 text-[#345c22]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-2xl text-primary font-semibold mb-2">예약 확정 티켓</h4>
+                <p class="text-xs text-on-surface-variant mb-6">Maison Café 방문 예약을 환영합니다! 아래 확정서를 현장에서 제시해 주세요.</p>
+                
+                <!-- Ticket Box -->
+                <div class="bg-white border-2 border-dashed border-outline-variant/50 rounded-2xl p-6 text-left relative shadow-ambient mb-6">
+                    <div class="absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-surface rounded-full border-r border-outline-variant/50"></div>
+                    <div class="absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-surface rounded-full border-l border-outline-variant/50"></div>
+                    
+                    <div class="flex justify-between items-center border-b border-outline-variant/20 pb-3 mb-4">
+                        <span class="font-serif text-lg font-semibold text-primary">Maison Café</span>
+                        <span class="text-xs px-2.5 py-1 bg-[#f4ebd0] text-[#70562e] font-semibold rounded-full" id="ticket-id">MS-128470</span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs text-on-surface-variant">
+                        <div class="flex justify-between">
+                            <span>예약자명 (Guest):</span>
+                            <span class="font-semibold text-primary" id="ticket-name">홍길동</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>방문 인원 (Size):</span>
+                            <span class="font-semibold text-primary" id="ticket-size">2 People</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>방문 일정 (Schedule):</span>
+                            <span class="font-semibold text-primary" id="ticket-date">2026-06-10 (화)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>지정 시각 (Time):</span>
+                            <span class="font-semibold text-primary" id="ticket-time">1:30 PM (Lunch)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>테이블 유형 (Scope):</span>
+                            <span class="font-semibold text-primary">메인 정원 정경 창가석 (Window View)</span>
+                        </div>
+                        <div class="flex justify-between" id="ticket-extras-row">
+                            <span>특이사항 (Request):</span>
+                            <span class="font-semibold text-secondary" id="ticket-extras">비건 선호</span>
+                        </div>
+                    </div>
+
+                    <!-- Mock Barcode Render -->
+                    <div class="border-t border-outline-variant/20 pt-4 mt-4 flex flex-col items-center">
+                        <div class="bg-on-surface w-full h-8 opacity-80 flex gap-0.5 justify-around items-stretch">
+                            <!-- Repeat bar patterns to simulate code -->
+                            <div class="bg-black w-2"></div><div class="bg-black w-0.5"></div><div class="bg-black w-1"></div><div class="bg-black w-2"></div><div class="bg-black w-0.5"></div><div class="bg-black w-3"></div><div class="bg-black w-1"></div><div class="bg-black w-4"></div><div class="bg-black w-0.5"></div><div class="bg-black w-2"></div><div class="bg-black w-1"></div>
+                        </div>
+                        <span class="text-[9px] uppercase tracking-widest text-[#737872] mt-1.5">Maison Cafe Digital Entry Ticket</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="mockSaveTicket()" class="flex-1 bg-primary text-white font-medium text-xs py-3.5 rounded-full hover:bg-primary-light transition-all text-center flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                        <span>티켓 저장하기</span>
+                    </button>
+                    <button onclick="closeReservationModal()" class="bg-surface-container hover:bg-surface-container/80 text-on-surface-variant font-medium text-xs px-6 py-3.5 rounded-full transition-all">
+                        창 닫기
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Info Layers: Privacy, Contact, Careers, Press overlay templates -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-[#1b1c1c]/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl relative border border-outline-variant/30 max-h-[85vh] overflow-y-auto">
+            <button onclick="closeInfoModal()" class="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors p-1" aria-label="닫기">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="info-modal-content" class="space-y-4">
+                <!-- Swapped out by JS dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Block for UI mechanics -->
+    <script>
+        // Copy notification utility
+        function triggerToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-primary text-white text-xs font-semibold px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10 pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300";
+            toast.innerHTML = `
+                <svg class="w-4 h-4 text-[#e2edd4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Close after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Copy Address to Clipboard
+        function copyAddress() {
+            const addressText = "서울특별시 마포구 하늘뜨락길 88 (홍대입구역 6번 출구 도보 3분)";
+            navigator.clipboard.writeText(addressText)
+                .then(() => {
+                    triggerToast("매장 주소가 클립보드에 무사히 복사되었습니다!");
+                })
+                .catch(() => {
+                    triggerToast("주소 복사에 실패했습니다. 직접 주소를 메모해 주세요.");
+                });
+        }
+
+        // Navigation drawer for mobile devices
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Main reservation handling
+        function openReservationModal() {
+            document.getElementById('reservation-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            // Dynamically generate the next 4 dates
+            const dateContainer = document.getElementById('date-buttons');
+            dateContainer.innerHTML = '';
+            
+            const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+            for(let i = 1; i <= 4; i++) {
+                const date = new Date();
+                date.setDate(date.getDate() + i);
+                const dayString = `${date.getMonth() + 1}/${date.getDate()}`;
+                const fullDateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+                const weekdayLabel = weekdays[date.getDay()];
+                
+                // Render button
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "date-opt-btn border border-outline-variant/40 rounded-2xl py-3 px-1 text-center bg-white hover:bg-surface-container-low transition-all";
+                btn.setAttribute('data-date', fullDateString);
+                btn.onclick = () => selectDate(fullDateString, btn);
+                btn.innerHTML = `
+                    <span class="block text-xs font-semibold text-primary">${dayString}</span>
+                    <span class="block text-[10px] text-on-surface-variant">${weekdayLabel}요일</span>
+                `;
+                dateContainer.appendChild(btn);
+            }
+
+            // Reset view state
+            document.getElementById('booking-form-view').classList.remove('hidden');
+            document.getElementById('booking-ticket-view').classList.add('hidden');
+            document.getElementById('selected-date').value = '';
+            document.getElementById('selected-time').value = '';
+            
+            const allTimeBtns = document.querySelectorAll('.time-btn');
+            allTimeBtns.forEach(b => b.className = "time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all");
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservation-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Choose date in modal
+        function selectDate(dateString, element) {
+            document.getElementById('selected-date').value = dateString;
+            const buttons = document.querySelectorAll('.date-opt-btn');
+            buttons.forEach(btn => {
+                btn.className = "date-opt-btn border border-outline-variant/40 rounded-2xl py-3 px-1 text-center bg-white hover:bg-surface-container-low transition-all";
+            });
+            element.className = "date-opt-btn border border-primary bg-primary-container text-white rounded-2xl py-3 px-1 text-center transition-all";
+            triggerToast(`${dateString} 날짜가 선택되었습니다.`);
+        }
+
+        // Choosing time slot
+        function selectTimeSlot(timeValue) {
+            document.getElementById('selected-time').value = timeValue;
+            const allButtons = document.querySelectorAll('.time-choice-btn, .time-btn');
+            allButtons.forEach(btn => {
+                if (btn.innerText === timeValue.split(' ')[0]) {
+                    btn.className = "time-btn py-2 text-xs font-medium border-primary bg-primary text-white rounded-xl transition-all";
+                } else {
+                    btn.className = "time-btn py-2 text-xs font-medium border border-outline-variant/40 rounded-xl bg-white hover:bg-surface-container-low transition-all";
+                }
+            });
+            triggerToast(`${timeValue.split(' ')[0]} 타임이 예약 시간으로 등록되었습니다.`);
+        }
+
+        // Range slider value updater
+        function updateGuestSliderVal(val) {
+            document.getElementById('guest-count-badge').innerText = `${val} 명 (${val} People)`;
+        }
+
+        // Handling Reservation Submissions
+        function handleReservationSubmit(e) {
+            e.preventDefault();
+            
+            const chosenDate = document.getElementById('selected-date').value;
+            const chosenTime = document.getElementById('selected-time').value;
+            const guestName = document.getElementById('reserve-name').value;
+            const guestPhone = document.getElementById('reserve-phone').value;
+            const checkedVegan = document.getElementById('check-vegan').checked;
+            const checkedAllergy = document.getElementById('check-allergy').checked;
+            const guestNum = document.getElementById('guest-slider').value;
+
+            if(!chosenDate) {
+                triggerToast("예약하실 방문 날짜 단추를 눌러 설정해 주세요.");
+                return;
+            }
+            if(!chosenTime) {
+                triggerToast("예약하실 시간대를 하나 골라 주시기 바랍니다.");
+                return;
+            }
+
+            // Compute extras
+            let extras = "없음 (None)";
+            if(checkedVegan && checkedAllergy) extras = "비건 선호 / 견과 알레르기 수배";
+            else if(checkedVegan) extras = "비건 선호 (Vegan preference)";
+            else if(checkedAllergy) extras = "견과류 알레르기 주의";
+
+            // Populate Success Ticket views
+            document.getElementById('ticket-name').innerText = guestName;
+            document.getElementById('ticket-size').innerText = `${guestNum} 명 (${guestNum} People)`;
+            document.getElementById('ticket-date').innerText = chosenDate;
+            document.getElementById('ticket-time').innerText = chosenTime;
+            document.getElementById('ticket-extras').innerText = extras;
+            
+            const randomID = "MC-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('ticket-id').innerText = randomID;
+
+            // Transition Form views
+            document.getElementById('booking-form-view').classList.add('hidden');
+            document.getElementById('booking-ticket-view').classList.remove('hidden');
+
+            triggerToast("실시간 예약이 완벽히 확정되어 티켓이 교부되었습니다!");
+        }
+
+        function mockSaveTicket() {
+            triggerToast("예약 티켓 이미지가 전자기기에 로컬 저장되었습니다 (가상 시뮬레이션).");
+        }
+
+        // Virtual Dynamic Route Planner
+        function calculateRoute() {
+            const station = document.getElementById('start-station').value;
+            const output = document.getElementById('route-output');
+            
+            output.innerHTML = `
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-8 h-8 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+                    <p class="text-xs text-on-surface-variant font-medium">최고의 정원 산책 경로를 계산해내는 중...</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                let text = '';
+                if(station === 'hongdae') {
+                    text = `
+                        <div class="text-left w-full space-y-3 animate-fade-in">
+                            <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                                <span class="bg-primary text-white font-bold text-xs px-2.5 py-1 rounded-full">도보 3분</span>
+                                <span class="text-xs font-semibold text-primary">홍대입구역 6번 출구 출발</span>
+                            </div>
+                            <ol class="list-decimal list-inside text-xs text-on-surface-variant space-y-1.5 leading-relaxed font-medium">
+                                <li>경의선 책거리 방향 출구에서 정면으로 약 100m 도보하십시오.</li>
+                                <li>'하늘가득 식물마켓' 골목을 지나 우회전 하세요.</li>
+                                <li>전방 50m 앞 허브 넝쿨이 무성한 밝은 원목 아치 대문이 Maison Café 입구입니다.</li>
+                            </ol>
+                        </div>
+                    `;
+                } else if(station === 'seoul') {
+                    text = `
+                        <div class="text-left w-full space-y-3">
+                            <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                                <span class="bg-primary text-white font-semibold text-xs px-2.5 py-1 rounded-full">전철 14분</span>
+                                <span class="text-xs font-semibold text-primary">서울역 출발 (공항철도 이용)</span>
+                            </div>
+                            <ol class="list-decimal list-inside text-xs text-on-surface-variant space-y-1.5 leading-relaxed font-medium">
+                                <li>서울역에서 공항철도 승차 후 다음 역인 '홍대입구역'에서 하차합니다.</li>
+                                <li>6번 출구로 나와 도보 3분 가량 거리를 탐색해 전진하십시오.</li>
+                                <li>가든 담장에 장식된 세레모니얼 말차 바를 거치면 바로 수작 정원이 보입니다.</li>
+                            </ol>
+                        </div>
+                    `;
+                } else if(station === 'gangnam') {
+                    text = `
+                        <div class="text-left w-full space-y-3">
+                            <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                                <span class="bg-primary text-white font-semibold text-xs px-2.5 py-1 rounded-full">전철 32분</span>
+                                <span class="text-xs font-semibold text-primary">강남역 출발 (지하철 2호선 이용)</span>
+                            </div>
+                            <ol class="list-decimal list-inside text-xs text-on-surface-variant space-y-1.5 leading-relaxed font-medium">
+                                <li>강남역에서 2호선 외선순환 열차에 탑승합니다.</li>
+                                <li>'홍대입구역'에서 하차 후 환승 통로를 향해 경의선 6번 출구로 걸어 나옵니다.</li>
+                                <li>화원 지대 길목을 통과하면 메종 카페의 고풍스러운 식물 공간 상록수들이 있습니다.</li>
+                            </ol>
+                        </div>
+                    `;
+                } else if(station === 'gimpo') {
+                    text = `
+                        <div class="text-left w-full space-y-3">
+                            <div class="flex items-center gap-2 border-b border-outline-variant/20 pb-2">
+                                <span class="bg-primary text-white font-semibold text-xs px-2.5 py-1 rounded-full">리무진/전철 22분</span>
+                                <span class="text-xs font-semibold text-primary">김포공항 출발</span>
+                            </div>
+                            <ol class="list-decimal list-inside text-xs text-on-surface-variant space-y-1.5 leading-relaxed font-medium">
+                                <li>김포공항역에서 공항철도 일반 열차를 타고 홍대입구역까지 직행합니다.</li>
+                                <li>출구 6번을 찾아 도심 정원의 숲길 방향으로 진입하십시오.</li>
+                                <li>산뜻한 새소리가 드리는 쉼터, 메종 카페가 고운 자태로 보입니다.</li>
+                            </ol>
+                        </div>
+                    `;
+                }
+                output.innerHTML = text;
+                triggerToast("생성해낸 친환경 도보 지도를 확인해 보세요!");
+            }, 800);
+        }
+
+        // Interactive Bento Menu Grid filtering mechanics
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('#menu-grid > div');
+            const buttons = document.querySelectorAll('#menu-filters > button');
+            
+            // Adjust active button styling
+            buttons.forEach(btn => {
+                if(btn.id === `filter-${category}`) {
+                    btn.className = "px-6 py-2 rounded-full font-medium text-sm transition-all bg-primary text-white border border-primary/10 shadow-sm";
+                } else {
+                    btn.className = "px-5 py-2 rounded-full font-medium text-sm transition-all bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container-low border border-outline-variant/40";
+                }
+            });
+
+            // Adjust card displaying with gentle grid animation scale
+            cards.forEach(card => {
+                const itemCategory = card.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 200);
+                }
+            });
+        }
+
+        // Direct registration for upcoming cafe events
+        function registerEventPrompt(eventName) {
+            const nameInput = prompt(`[${eventName}] 참석을 환영합니다!\n초청장을 교부하기 위해 성함을 남겨 주시기 바랍니다.`);
+            if (nameInput === null) return; // Prompt cancelled
+            
+            const cleaned = nameInput.trim();
+            if (cleaned === '') {
+                alert("성함 입력 필드가 공백입니다. 정확히 기재해 주세요.");
+                return;
+            }
+
+            triggerToast(`${cleaned}님, [${eventName}] 무료 모바일 프리패스 수령이 확정되었습니다!`);
+        }
+
+        // Backdrop Core Philosophy reader modal
+        function openStoryOverlay() {
+            const container = document.getElementById('info-modal-content');
+            container.innerHTML = `
+                <div class="mb-4">
+                    <span class="text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-1 block">Our Mind & Soul</span>
+                    <h3 class="font-serif text-2xl text-primary font-semibold">Maison Café Core Philosophy</h3>
+                    <p class="text-xs text-on-surface-variant">자연을 사랑하고 환경을 해치지 않는 메종 카페의 유기농 경영 원칙</p>
+                </div>
+                <div class="text-xs md:text-sm text-on-surface-variant space-y-4 leading-relaxed font-sans max-h-[60vh] overflow-y-auto pr-2 pb-4">
+                    <div class="p-4 bg-surface-container-low rounded-2xl">
+                        <h4 class="font-bold text-primary mb-1">1. 저탄소 건강 마일 (Zero-Km Food Sourcing)</h4>
+                        <p>우리는 농가와의 정직한 지속적 직거래를 지지합니다. 가급적 비행기나 원격 대형 화물선 수송이 불필요한 반경 50km 이내의 신비 농촌 농민들이 정성스레 기른 비료 없는 야생 푸른 잎채소를 엄격한 위생 속에 직구하여 주방에 공수받고 탄소를 절약합니다.</p>
+                    </div>
+                    <div class="p-4 bg-surface-container-low rounded-2xl">
+                        <h4 class="font-bold text-primary mb-1">2. 자연주의 제로 플라스틱 실천 (Zero Single-Use Waste)</h4>
+                        <p>메종의 모든 포장재와 수거 패키지들은 물에 녹거나 완전 생분해가 증명된 대나무 펄프 소재 및 전분 원재료 친환경 시트로 구성되어 있으며, 인공 독성 코팅 처리를 완전 배척하여 환경 보호를 전량 보증합니다.</p>
+                    </div>
+                    <div class="p-4 bg-surface-container-low rounded-2xl">
+                        <h4 class="font-bold text-primary mb-1">3. 상생을 모색하는 로컬 키친 (Social Local Kitchen)</h4>
+                        <p>소외된 홀몸 청년이나 취약 가사 도우미 등 주변 유능 사회인의 고용 장벽을 보완하며 메종 유기농 셰프와 일심으로 어우러져 기분 좋은 요리 문화를 이뤄나갑니다. 방문 고객들이 편하게 쉴 수 있는 도심 정원 기부를 지속 전개합니다.</p>
+                    </div>
+                </div>
+                <button onclick="closeInfoModal()" class="w-full bg-primary text-white font-medium text-xs py-3 rounded-full hover:bg-primary-light transition-all text-center">
+                    철학 원칙 동의하고 확인
+                </button>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        // Footer modals (Privacy policy, Contact us, press, carrer detail overlays)
+        function openPrivacyModal() {
+            const container = document.getElementById('info-modal-content');
+            container.innerHTML = `
+                <div>
+                    <h3 class="font-serif text-2xl text-primary font-semibold mb-2">Privacy Policy</h3>
+                    <p class="text-xs text-on-surface-variant mb-4">개인정보 처리 방침 고지문</p>
+                </div>
+                <div class="text-xs text-on-surface-variant space-y-3 leading-relaxed max-h-[50vh] overflow-y-auto">
+                    <p>메종 카페(Maison Café)는 유용한 예약 프로세스 처리를 위해 수집된 고객 데이터를 안전히 보관하며 법규를 준수함을 다짐합니다.</p>
+                    <p class="font-bold text-primary">1. 수집하는 고객 항목</p>
+                    <p>실시간 브런치 테이블 배정과 오시는 길 티켓 생성을 목적으로 한 고객명, 휴대전화 소통 수단 등이 해당됩니다.</p>
+                    <p class="font-bold text-primary">2. 개인정보 파기 보장</p>
+                    <p>예약 주간 및 예약 완료 사건이 경과하면 축적된 일시 개인 정보는 재사용 없이 완벽히 회수 또는 일괄 삭제 파기 보관됩니다.</p>
+                </div>
+                <button onclick="closeInfoModal()" class="w-full bg-primary text-white font-medium text-xs py-3 rounded-full hover:bg-primary-light transition-all text-center mt-4">
+                    창 닫기
+                </button>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function openContactModal() {
+            const container = document.getElementById('info-modal-content');
+            container.innerHTML = `
+                <div>
+                    <h3 class="font-serif text-2xl text-primary font-semibold mb-2 font-display">Contact Maison Café</h3>
+                    <p class="text-xs text-on-surface-variant mb-4">어떤 궁금증이든 편안히 문의해 주세요.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-xs text-on-surface-variant space-y-2.5">
+                        <p class="flex items-center gap-2 text-primary font-semibold">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                            <span>이메일: hello@maisoncafe.com</span>
+                        </p>
+                        <p class="flex items-center gap-2 text-primary font-semibold">
+                            <span class="material-symbols-outlined text-sm">call</span>
+                            <span>매장 대표전화: 02-1234-5678</span>
+                        </p>
+                        <p class="flex items-center gap-2 text-primary font-semibold">
+                            <span class="material-symbols-outlined text-sm">home</span>
+                            <span>인스타그램: @maison_cafe_garden</span>
+                        </p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); triggerToast('메시지가 유기농 서포트팀으로 전달되었습니다.'); closeInfoModal();" class="space-y-3 pt-2">
+                        <textarea rows="3" placeholder="질문 사항이나 특별 파티 대관 등의 제안을 적어주세요..." required class="w-full bg-white border border-outline-variant/50 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-primary"></textarea>
+                        <button type="submit" class="w-full bg-primary text-white font-medium text-xs py-3 rounded-full hover:bg-primary-light transition-all text-center">
+                            문의 접수 전송
+                        </button>
+                    </form>
+                </div>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function openCareersModal() {
+            const container = document.getElementById('info-modal-content');
+            container.innerHTML = `
+                <div>
+                    <h3 class="font-serif text-2xl text-primary font-semibold mb-2">Maison Careers</h3>
+                    <p class="text-xs text-on-surface-variant mb-4">함께 어우러져 일할 정다운 동료 모집</p>
+                </div>
+                <div class="text-xs text-on-surface-variant space-y-4 max-h-[50vh] overflow-y-auto">
+                    <p class="leading-relaxed">식물과 함께하는 편안한 작업 기풍 아래 건강한 유기농 문화를 만들어 나갈 메종 피플을 늘 즐거이 스카웃하고 동행합니다.</p>
+                    <div class="p-3.5 bg-surface-container-low rounded-xl">
+                        <h5 class="font-bold text-primary mb-1">🍳 키친 어시스턴트 & 브런치 마스터 (Brunch Commis Chef)</h5>
+                        <p class="text-[11px] text-secondary">경력 무관 / 자연 식재료를 깊이 사랑하며 성실히 조화를 중시하는 인재</p>
+                    </div>
+                    <div class="p-3.5 bg-surface-container-low rounded-xl">
+                        <h5 class="font-bold text-primary mb-1">🍵 바 텐더 & 전문 바리스타 (Tea Barista)</h5>
+                        <p class="text-[11px] text-secondary">말차 다회 또는 스페셜티 보타니컬 음료 조율에 호기심 많은 인재</p>
+                    </div>
+                </div>
+                <button onclick="closeInfoModal()" class="w-full bg-primary text-white font-medium text-xs py-3 rounded-full hover:bg-primary-light transition-all text-center mt-4">
+                    창 닫기
+                </button>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function openPressModal() {
+            const container = document.getElementById('info-modal-content');
+            container.innerHTML = `
+                <div>
+                    <h3 class="font-serif text-2xl text-primary font-semibold mb-2">Press Kit</h3>
+                    <p class="text-xs text-on-surface-variant mb-4">메종 브랜딩 가이드북 및 디지털 자산 파일</p>
+                </div>
+                <div class="text-xs text-on-surface-variant space-y-3 mb-4 leading-relaxed">
+                    <p>메종 카페의 공간 고화질 스냅 사진, 플레이트 비주얼 로고, 서체 가이드라인 등이 정리되어 언론사나 인플루언서 칼럼용으로 무료 배포됩니다.</p>
+                    <p class="text-primary font-semibold">다운로드 패키지 포함 내역:</p>
+                    <ul class="list-disc list-inside text-secondary space-y-1">
+                        <li>정원 뷰 4K 시그니처 전경 컷 (12장)</li>
+                        <li>메종 심볼 폰트 자산 (.SVG, .PNG)</li>
+                        <li>친환경 레시피 전수 소책자 (ePub)</li>
+                    </ul>
+                </div>
+                <button onclick="triggerToast('프레스 키트 다운로드를 시작했습니다.'); closeInfoModal();" class="w-full bg-primary text-white font-medium text-xs py-3 rounded-full hover:bg-primary-light transition-all text-center">
+                    다운로드 진행 (.ZIP)
+                </button>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+    </script>
+</body>
+</html>

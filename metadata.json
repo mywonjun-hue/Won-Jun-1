@@ -1,0 +1,6 @@
+{
+  "name": "Maison Cafe",
+  "description": "자연과 호흡하는 일상의 쉼표. GitHub Pages 배포용 순수 HTML, CSS, JavaScript로 제작된 메종 카페의 싱글 페이지 정적 웹사이트입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
